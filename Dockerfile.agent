@@ -5,8 +5,11 @@ LABEL org.opencontainers.image.title="mimamori-agent" \
       org.opencontainers.image.source="https://github.com/Pascal2108/mimamori" \
       org.opencontainers.image.licenses="AGPL-3.0-only"
 
-# smartctl reads the drives
-RUN apk add --no-cache smartmontools
+# Security fixes of the Alpine packages reach the image with every build, not only once the
+# python base image on Docker Hub has been rebuilt (which can take weeks and failed the scan).
+# smartctl reads the drives.
+RUN apk upgrade --no-cache \
+ && apk add --no-cache smartmontools
 
 # Log lines appear in `docker logs` / Portainer immediately
 ENV PYTHONUNBUFFERED=1 \
