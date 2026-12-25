@@ -1712,6 +1712,7 @@ def _tls(sock: socket.socket, host: str, verify: bool) -> tuple[ssl.SSLSocket, i
     """The TLS handshake; with verify, the certificate must be valid for the host, and its
     expiry is returned."""
     ctx = ssl.create_default_context()
+    ctx.minimum_version = ssl.TLSVersion.TLSv1_2
     if not verify:  # e.g. a self-signed certificate in the home network
         ctx.check_hostname = False
         ctx.verify_mode = ssl.CERT_NONE
@@ -3677,9 +3678,13 @@ def create_app(cfg: Config | None = None, db: Database | None = None,
 
     salt = secrets.token_bytes(16)
     password_hash = hashlib.scrypt(cfg.admin_password.encode(), salt=salt, **SCRYPT)
-    # Changes with the user name or password, which signs out every older session
+    # Changes with the user name or password, which signs out every older session. It is part of
+    # the session cookie, so the password goes through scrypt first: even with the cookie and
+    # the secret key, guessing it stays slow. The salt is fixed, to keep sessions over a restart.
+    epoch_salt = hashlib.sha256(b"epoch salt\0" + secret_key).digest()
+    password_key = hashlib.scrypt(cfg.admin_password.encode(), salt=epoch_salt, **SCRYPT)
     session_epoch = hmac.new(secret_key, b"epoch\0" + cfg.admin_user.encode() + b"\0"
-                             + cfg.admin_password.encode(), hashlib.sha256).hexdigest()[:16]
+                             + password_key, hashlib.sha256).hexdigest()[:16]
     cfg.admin_password = ""  # only the hash stays in memory
     session_lock = threading.Lock()
     login_limiter = RateLimiter(MAX_TRIES, WINDOW)
