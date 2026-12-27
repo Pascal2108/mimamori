@@ -1,0 +1,15 @@
+# Settings of the development tools only; mimamori is not installed as a package
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+
+[tool.ruff.lint]
+# Likely mistakes, not style: pyflakes, syntax and comparison errors, bugbear
+select = ["E4", "E7", "E9", "F", "B"]
+ignore = ["B905"]   # zip() without strict=

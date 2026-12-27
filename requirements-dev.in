@@ -1,0 +1,4 @@
+# Only for development and CI, never in the images
+-c requirements.txt
+pytest==9.*
+ruff==0.*

@@ -158,6 +158,7 @@ mimamori is built for a network you control, such as your home network or a VPN 
 - [Configuration](docs/configuration.md): all settings, the custom webhook and the unsafe options
 - [Missing updates](docs/updates.md), [Troubleshooting](docs/troubleshooting.md), [Updating](docs/updating.md)
 - [API](docs/api.md): the read-only API for Home Assistant and your own scripts
+- [Development](docs/development.md): run mimamori from source, tests and releases
 - Questions and ideas: open an [issue](https://github.com/Pascal2108/mimamori/issues/new/choose), without keys, passwords, host names or serial numbers. Security problems go privately, see [SECURITY.md](SECURITY.md)
 
 Free software under the [AGPL-3.0](LICENSE), without warranty. License, liability, cookies and personal data: [Legal](docs/legal.md).

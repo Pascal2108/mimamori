@@ -80,7 +80,7 @@ def env_int(name: str, default: int, lo: int, hi: int) -> int:
     try:
         value = int(raw)
     except ValueError:
-        raise SystemExit(f"{name} must be a whole number")
+        raise SystemExit(f"{name} must be a whole number") from None
     if not lo <= value <= hi:
         raise SystemExit(f"{name} must be between {lo} and {hi}")
     return value
@@ -1625,7 +1625,7 @@ def check_url(raw: str) -> str:
         # They would end up in the database and on the page
         raise ValueError("The URL must not contain a user name or password.")
     try:
-        parts.port
+        parts.port  # noqa: B018 - raises ValueError when it is not a number up to 65535
     except ValueError:
         raise ValueError("The port in the URL is not valid.") from None
     check_host(parts.hostname or "")
